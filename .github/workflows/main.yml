@@ -1,0 +1,27 @@
+name: Bot Otomatis 24/7
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ambil kode bot
+        uses: actions/checkout@v4
+
+      - name: Siapkan Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Pasang alat bantu internet
+        run: pip install requests
+
+      - name: Jalankan Bot
+        env:
+         TARGET_URL: ${{ secrets.TARGET_URL }}
+         TOKEN_GAME: ${{ secrets.TOKEN_GAME }}
+        run: python bot.py
