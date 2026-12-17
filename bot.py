@@ -151,6 +151,7 @@ def jalankan_siklus():
         ("sty", 4, 2, 2),
         ("fold", 3, 2, 2),
         ("duckpond", 2, 1, 3),
+        ("meadow", 4, 2, 2),
     ]
     for kandang, usia_dewasa, usia_jual, max_litter in aturan:
         print(f"=== {kandang.upper()} ===")
@@ -192,6 +193,7 @@ def jalankan_siklus():
         ("fry_fish", 0, 2, 1),
         ("piglet", 0, 1, 28),
         ("kid_goat", 0, 1, 70),
+        ("calf", 0, 2, 100),
     ]
 
     for item, cadangan, maks_pajang, harga_default in target_jual:
